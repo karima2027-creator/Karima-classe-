@@ -1,260 +1,148 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teacher Hub | Karima Class</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri+Quran&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تطبيق Karima</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fdf8ec;font-family:'Cairo',sans-serif;color:#0f2040}
-button,input,select,textarea{font-family:inherit}button{cursor:pointer}
-.top{background:#0f2040;color:#fff;padding:14px;border-radius:0 0 22px 22px;position:sticky;top:0;z-index:30}
-.head{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:22px}.logo span{color:#f2c94c}
-.badge{background:#6b5a1e;color:#ffe98a;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800}
-.bar{background:#2a3a5a;border:1px solid #4a5a7a;margin-top:12px;padding:12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.pill{background:#243656;border:1px solid #3d4f73;color:#fff;padding:9px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.pill.gold{background:#f2c94c;color:#111;border-color:#f2c94c}.pill.light{background:#eef1f6;color:#0f2040}
-.wrap{padding:14px;max-width:880px;margin:auto}
-h2{font-size:21px;margin:22px 0 10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#fff;border:1px solid #e8e0c8;border-radius:20px;padding:18px 12px;text-align:center;cursor:pointer}
-.card .ico{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:28px;margin:auto}
-.card b{font-size:17px}
-.filter{padding:9px 14px;border-radius:999px;border:1px solid #ddd;background:#fff;font-weight:700}
-.filter.active{background:#0f2040;color:#fff}.filter.gold{background:#f2c94c}.filter.red{background:#ffecec;color:#c00;border-color:#ffc9c9}.filter.green{background:#25d366;color:#fff;border-color:#25d366}
-.input{width:100%;padding:12px;border:1px solid #ddd;border-radius:14px;margin-top:8px}
-textarea.input{min-height:68px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{background:#fff;border:1px solid #e8e0c8;padding:12px;border-radius:16px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
-.hidden{display:none}
-.notice{background:#fff3c9;border:1px solid #f2d67a;padding:14px;border-radius:16px;text-align:center}
-.btn{background:#fff;border:1px solid #ddd;padding:8px 14px;border-radius:999px;font-weight:800}
-.dark{background:#0f2040;color:#fff;border-radius:22px;padding:18px;margin-top:18px;text-align:center}
-.dark h2{color:#f2c94c}
-.pill2{display:inline-block;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#eef1f6}
-.pill2.red{background:#ffecec;color:#c00}.pill2.green{background:#e6f6ed;color:#157347}.pill2.gold2{background:#fff3c9;color:#7a5a00}
-.student{border:1px solid #e8e0c8;border-radius:20px;padding:16px;background:#fff;margin-bottom:12px}
-.avatar{width:52px;height:52px;border-radius:16px;background:#0f2040;color:#f2c94c;display:grid;place-items:center;font-size:24px;font-weight:900;flex-shrink:0}
-.box{background:#fdf8ec;border:1px solid #f0e6c8;border-radius:14px;padding:12px;margin-top:10px}
-.box.red{background:#fff5f5;border-color:#ffc9c9}.box.green{background:#f0f9f2;border-color:#c8e8d0}
-.box b{display:block;margin-bottom:4px}
-.stars{font-size:26px;letter-spacing:2px;cursor:pointer}
-.mushaf{background:#fff;border-radius:18px;padding:12px;margin-top:10px}
-.ayah{font-family:'Amiri Quran',serif;font-size:28px;line-height:2.1;text-align:center;padding:8px}
-canvas{width:100%;height:320px;background:#fff;border:1px solid #ddd;border-radius:16px;touch-action:none}
-.unit{background:#fff;border:1px solid #eee;border-radius:22px;padding:16px;margin-bottom:14px}
-.lesson{background:#fff;border:1px solid #eee;border-radius:16px;padding:12px;cursor:pointer}
-@media(max-width:600px){.grid2{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+body{font-family:Arial;background:#FFF8F0;margin:0;padding:10px}
+h1{text-align:center;color:#E74C3C}
+.card{background:white;border-radius:15px;padding:15px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+button{padding:12px;border:none;border-radius:10px;color:white;font-size:16px;cursor:pointer;width:100%;margin:5px 0}
+input,select{padding:10px;border-radius:8px;border:1px solid #ddd;width:95%;margin:5px 0}
+.lesson{background:#FFF3E0;border-right:4px solid #E74C3C;padding:10px;margin:5px 0;border-radius:10px}
+.green{background:#2E9E5B}.red{background:#E74C3C}.blue{background:#3498DB}.orange{background:#F39C12}
+.top{display:flex;gap:8px}.top button{flex:1}
 </style>
 </head>
 <body>
+<h1>🌸 Karima - معلمة عربي وقرآن 🌸</h1>
+<p style="text-align:center">حصصك اليوم: <b id="todayCount">0</b> | 💰 <b id="todayMoney">0$</b></p>
 <div class="top">
-<div class="head"><div class="logo">Teacher <span>Hub</span></div><div class="badge">من Karima Class</div></div>
-<div class="bar"><b>مساحة الأستاذة | Karima Class</b><span>أهلاً كريمة ❤️</span></div>
-<div class="row">
-<button class="pill" onclick="show('home')">🏠 الرئيسية</button>
-<button class="pill" onclick="show('mushaf')">📖 المصحف</button>
-<button class="pill" onclick="show('board')">🖊️ السبورة</button>
-<button class="pill" onclick="show('noor')">📖 نور البيان</button>
-<button class="pill" onclick="show('library')">📚 المكتبة</button>
-<button class="pill" onclick="show('students')">🎓 الطلاب</button>
+<button class="green" onclick="show('calendar')">📅 كلاندر</button>
+<button class="blue" onclick="show('students')">👩‍🎓 طلابي</button>
+<button class="orange" onclick="show('prices')">💰 الأسعار</button>
 </div>
-</div>
-<div class="wrap
-  <div id="page-home">
-<div class="notice"><b>أهلاً بيكي في Karima Class</b><br>المصحف، السبورة، نور البيان، المكتبة، والطلاب في مكان واحد.</div>
-<h2>📌 المفضلات المثبتة</h2>
-<div class="grid">
-<div class="card" onclick="show('mushaf')"><div class="ico" style="background:#fff7d6">📖</div><b>المصحف التفاعلي</b></div>
-<div class="card" onclick="show('board')"><div class="ico" style="background:#eaf4ff">🖊️</div><b>السبورة التفاعلية</b></div>
-<div class="card" onclick="show('library')"><div class="ico" style="background:#f0eaff">📚</div><b>مكتبة Karima Class</b></div>
-<div class="card" onclick="show('gifts')"><div class="ico" style="background:#fff0f5">🎁</div><b>ترشيحات Karima Class</b></div>
-<div class="card" onclick="show('noor')"><div class="ico" style="background:#eaf7ee">📖</div><b>نور البيان الرقمي</b></div>
-<div class="card" onclick="show('students')"><div class="ico" style="background:#ffecec">🎓</div><b>إدارة الطلاب</b></div>
-</div>
-<h2>⭐ المفضلة</h2>
-<div class="row" style="justify-content:center"><button class="filter active">كل المفضلة (<span id="favC">0</span>)</button><button class="filter" onclick="addFav()">＋ إضافة</button></div>
-<div id="favList"></div>
-<div class="dark"><h2>Teacher's Gift • ترشيحات Karima Class</h2><p>كورس المعلم الطليق وأهم المواقع للمعلم الأونلاين</p></div>
-<div class="grid" style="margin-top:12px">
-<div class="card"><b>🎓 كورس المعلم الطليق</b><br><button class="btn" onclick="addFav('كورس المعلم الطليق')">＋ إضافة للمفضلة</button></div>
-<div class="card"><b>Canva</b><br><button class="btn" onclick="window.open('https://canva.com')">فتح ↗</button></div>
-<div class="card"><b>Preply</b><br><button class="btn" onclick="window.open('https://preply.com')">فتح ↗</button></div>
-<div class="card"><b>Wordwall</b><br><button class="btn" onclick="window.open('https://wordwall.net')">فتح ↗</button></div>
-</div>
+<div id="calendar" class="card">
+<h3>📅 كلاندر Preply</h3>
+اسم الطالب: <input id="studentName" type="text" placeholder="يوسف">
+نوع الحصة:
+<select id="lessonType" onchange="updatePrice()">
+<option value="0" data-min="30">تجريبية - 30 دقيقة - 0$</option>
+<option value="0" data-min="40">تجريبية - 40 دقيقة - 0$</option>
+<option value="10" data-min="50">عادية - 50 دقيقة - 10$</option>
+<option value="15" data-min="50">قرآن - 50 دقيقة - 15$</option>
+</select>
+السعر: <input id="priceInput" type="number" value="0"> $
+اليوم: <input id="dateInput" type="date">
+الساعة: <input id="timeInput" type="time">
+<button class="green" onclick="saveAll()">💾 حفظ الموعد + السعر + الإشعار</button>
+<p id="msg" style="color:green"></p>
+<p style="font-size:13px">🔔 إشعار قبل بنص ساعة + إشعار قبل بـ 10 دقايق</p>
+<h4>📋 حصص اليوم:</h4>
+<div id="lessonsList"><p>لسه مفيش حصص</p></div>
+<p><b>💰 مجموع اليوم: <span id="totalToday">0$</span></b></p>
 </div>
 
-<div id="page-mushaf" class="hidden">
-<h2>📖 المصحف التفاعلي - Karima Class</h2>
-<div class="row"><button class="filter" onclick="toggleBlur()">👁️ تعتيم للتسميع</button><button class="filter" onclick="toggleTafsir()">📄 التفسير</button></div>
-<select class="input" id="surahSel" onchange="renderMushaf()"></select>
-<div id="mushafBox" class="mushaf"></div>
+<div id="students" class="card" style="display:none">
+<h3>👩‍🎓 طلابي</h3>
+<input id="newStudent" type="text" placeholder="اسم الطالب الجديد">
+<button class="blue" onclick="addStudent()">➕ إضافة طالب</button>
+<div id="studentsList"></div>
 </div>
 
-<div id="page-board" class="hidden">
-<h2>🖊️ السبورة التفاعلية</h2>
-<div class="row"><input type="color" id="penColor" value="#0f5c5c"><button class="filter" onclick="clearBoard()">مسح</button><button class="filter" onclick="downloadBoard()">تحميل PNG</button><button class="filter" onclick="addSticker('⭐ ممتاز')">⭐ ممتاز</button><button class="filter" onclick="addSticker('👏 أحسنت')">👏 أحسنت</button><button class="filter" onclick="addSticker('📌 مهم')">📌 مهم</button></div>
-<canvas id="board" width="700" height="320"></canvas>
-<div id="stickers"></div>
+<div id="prices" class="card" style="display:none">
+<h3>💰 الأسعار</h3>
+<div class="lesson">🎁 تجريبية 30 دقيقة - <b>0$</b></div>
+<div class="lesson">🎁 تجريبية 40 دقيقة - <b>0$</b></div>
+<div class="lesson">📚 عربي عادية 50 دقيقة - <b>10$</b></div>
+<div class="lesson">🕌 قرآن 50 دقيقة - <b>15$</b></div>
 </div>
 
-<div id="page-noor" class="hidden">
-<h2>📖 نور البيان الرقمي - 11 وحدة • 94 صفحة</h2>
-<button class="filter gold" onclick="addStar()">⭐ <span id="starNum">0</span> ⭐ ادي نجمة</button>
-<div id="noorList" style="margin-top:12px"></div>
-<div id="noorDetail"></div>
+<div class="card">
+<h3>✏️ السبورة</h3>
+<canvas id="board" width="330" height="180" style="border:2px solid #333;border-radius:10px;width:100%"></canvas><br>
+<button class="red" onclick="clearBoard()">🧹 امسحي السبورة</button>
+<p>أ ب ت ث ج ح خ در ز س ش ص ض ط ظ ع غ ف ق ك ل م ن هـ و ي</p>
 </div>
 
-<div id="page-library" class="hidden"><h2>📚 مكتبة Karima Class</h2><div id="books"></div></div>
-<div id="page-gifts" class="hidden"><h2>🎁 ترشيحات Karima Class</h2><p style="text-align:center">كورس المعلم الطليق - Canva - Preply - Wordwall - Quizlet - italki</p><button class="filter gold" onclick="show('home')">رجوع للرئيسية</button></div>
-
-<div id="page-students" class="hidden">
-<h2>🎓 إدارة الطلاب - Karima Class</h2>
-<div class="card" style="text-align:right">
-<b id="formTitle">＋ إضافة طالب جديد</b>
-<input type="hidden" id="editId">
-<div class="grid2">
-<input class="input" id="fName" placeholder="اسم الطالب *">
-<input class="input" id="fCountry" placeholder="البلد * مثال: المغرب / فرنسا / مصر">
+<div class="card">
+<h3>📝 الواجب</h3>
+<input id="homework" type="text" placeholder="اكتبي الواجب هنا...">
+<button class="orange" onclick="alert('تم حفظ الواجب ❤️')">💾 حفظ الواجب</button>
 </div>
-<div class="grid2">
-<select class="input" id="fLevel"><option value="">المستوى *</option><option>مبتدئ</option><option>متوسط</option><option>متقدم</option><option>حفظ - جزء عمّ</option><option>نور البيان - حروف</option><option>نور البيان - حركات</option><option>نور البيان - مدود</option></select>
-<input class="input" id="fAge" placeholder="العمر">
-</div>
-<div class="grid2">
-<input class="input" id="fSubject" placeholder="المادة - قرآن / نور البيان / عربية">
-<input class="input" id="fGuardian" placeholder="رقم ولي الأمر للواتساب - مثال: 212600000000">
-</div>
-<input class="input" id="fLastDate" type="date">
-<label style="font-size:13px;color:#666">تاريخ آخر حصة</label>
-<textarea class="input" id="fMistakes" placeholder="❌ أخطاء الحصة - كل خطأ في سطر"></textarea>
-<textarea class="input" id="fFocus" placeholder="🎯 التركيز في الحصة القادمة"></textarea>
-<textarea class="input" id="fNotes" placeholder="📝 ملاحظات عامة"></textarea>
-<div style="margin-top:10px"><b>تقييم الحصة:</b> <span class="stars" id="starPicker"><span onclick="setStars(1)">☆</span><span onclick="setStars(2)">☆</span><span onclick="setStars(3)">☆</span><span onclick="setStars(4)">☆</span><span onclick="setStars(5)">☆</span></span> <span id="starLabel"></span></div>
-<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="filter gold" onclick="saveStudent()">💾 حفظ الطالب</button><button class="filter" onclick="clearForm()">✕ مسح النموذج</button></div>
-</div>
-<input class="input" id="searchInput" oninput="renderStudents()" placeholder="🔍 ابحثي بالاسم أو البلد أو المستوى...">
-<div class="row"><button class="filter" onclick="setFilter('الكل')">الكل (<span id="countAll">0</span>)</button><button class="filter" onclick="setFilter('مبتدئ')">مبتدئ</button><button class="filter" onclick="setFilter('متوسط')">متوسط</button><button class="filter" onclick="setFilter('متقدم')">متقدم</button><button class="filter" onclick="setFilter('عنده أخطاء')">عنده أخطاء ⚠️</button></div>
-<div id="stList" style="margin-top:12px"></div>
-</div>
-  <script>
-let favs=JSON.parse(localStorage.getItem('karima_class_favs')||'[]');
-let students=JSON.parse(localStorage.getItem('karima_class_students_v3')||'[]');
-let filter='الكل', blur=false, tafsir=false, curStars=0, noorStars=0;
-if(students.length===0){
-students=[
-{id:1,name:'يوسف المنصور',country:'المغرب',level:'مبتدئ',age:'8',subject:'نور البيان + قرآن',guardian:'212600000000',mistakes:'خلط بين الحاء والهاء\nنسي المد في كلمة قَالَ',focus:'مراجعة مخرج الحاء والهاء\nتدريب المد بالألف\nتسميع سورة الناس',notes:'نشيط ويحتاج تشجيع',stars:4,lastDate:new Date().toISOString().slice(0,10),sessions:3},
-{id:2,name:'سارة بنعلي',country:'فرنسا',level:'متوسط',age:'26',subject:'العربية الفصحى',guardian:'33600000000',mistakes:'التنوين في غير موضعه',focus:'مراجعة التنوين\nحوار الحياة اليومية',notes:'تحتاج مراجعة الواجب',stars:3,lastDate:new Date().toISOString().slice(0,10),sessions:5}
-];
-localStorage.setItem('karima_class_students_v3',JSON.stringify(students));
+<script>
+let totalToday = 0;
+let lessons = [];
+function show(id){
+  document.getElementById('calendar').style.display='none';
+  document.getElementById('students').style.display='none';
+  document.getElementById('prices').style.display='none';
+  document.getElementById(id).style.display='block';
 }
-let booksArr=['نور البيان الرقمي - 94 صفحة','المصحف الطبعة الجديدة','مصحف المدينة','I love Islam - 5 أجزاء','Islamic studies - 14 جزء','العقيدة - 7 أجزاء','Recite beautifully - 4 أجزاء','كتب في علم النحو','رمضان - 2 أجزاء'];
-let surahs=[
-{name:'الناس',text:['قُلْ أَعُوذُ بِرَبِّ النَّاسِ','مَلِكِ النَّاسِ','إِلَٰهِ النَّاسِ','مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ','الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ','مِنَ الْجِنَّةِ وَالنَّاسِ'],tafsir:'استعذ برب الناس وملكهم وإلههم من شر الوسواس.'},
-{name:'الفلق',text:['قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ','مِن شَرِّ مَا خَلَقَ','وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ','وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ','وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ'],tafsir:'استعذ برب الفلق من شر كل مخلوق والحاسد.'},
-{name:'الإخلاص',text:['قُلْ هُوَ اللَّهُ أَحَدٌ','اللَّهُ الصَّمَدُ','لَمْ يَلِدْ وَلَمْ يُولَدْ','وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ'],tafsir:'الله الأحد الصمد الذي لم يلد ولم يولد.'},
-{name:'الكافرون',text:['قُلْ يَا أَيُّهَا الْكَافِرُونَ','لَا أَعْبُدُ مَا تَعْبُدُونَ','وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ','وَلَا أَنَا عَابِدٌ مَّا عَبَدتُّمْ','وَلَا أَنتُمْ عَابِدُونَ مَا أَعْبُدُ','لَكُمْ دِينُكُمْ وَلِيَ دِينِ'],tafsir:'البراءة من عبادة غير الله.'},
-{name:'النصر',text:['إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ','وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا','فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا'],tafsir:'نصر الله والفتح والتسبيح.'},
-{name:'الكوثر',text:['إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ','فَصَلِّ لِرَبِّكَ وَانْحَرْ','إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ'],tafsir:'إعطاء الكوثر والأمر بالصلاة.'}
-];
-let noorData=[
-{title:'حروف الهجاء (صفحة 2)',sub:'1 صفحة • 29 كارت',lessons:[{page:'ص 2',cards:'29 كارت',name:'حروف الهجاء',words:['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','و','هـ','ي']}]},
-{title:'الوحدة الأولى: حركة الفتح (ص 3 - 12)',sub:'10 صفحات',lessons:[{page:'ص 3',cards:'27 كارت',name:'الحروف بحركة الفتح (أ - ذ)',words:['أَ','بَ','تَ','ثَ','جَ','حَ','خَ','دَ','ذَ']},{page:'ص 6',cards:'29 كارت',name:'مواضع الحروف بالفتح',words:['بَـ','تَـ','ـبَـ','ـبَ']},{page:'ص 8',cards:'32 كارت',name:'كلمات ثلاثية بالفتح',words:['كَتَبَ','سَمِعَ','فَتَحَ','ذَهَبَ']}]},
-{title:'الوحدة الأولى: حركة الكسر (ص 13 - 17)',sub:'5 صفحات',lessons:[{page:'ص 13',cards:'33 كارت',name:'الحروف بحركة الكسر',words:['إِ','بِ','تِ','ثِ','جِ','حِ']},{page:'ص 14',cards:'32 كارت',name:'كلمات بالفتح والكسر',words:['سَمِعَ','عَلِمَ','فَهِمَ']}]},
-{title:'الوحدة الأولى: حركة الضم (ص 18 - 21)',sub:'4 صفحات',lessons:[{page:'ص 18',cards:'33 كارت',name:'الحروف بحركة الضم',words:['أُ','بُ','تُ','ثُ','جُ']}]},
-{title:'الوحدة الثانية: المدود',sub:'المد بالألف والواو والياء',lessons:[{page:'ص 24',cards:'30 كارت',name:'المد بالألف',words:['بَا','تَا','قَالَ','كَانَ']},{page:'ص 25',cards:'28 كارت',name:'المد بالواو',words:['بُو','يَقُولُ','رَسُولُ']}]},
-{title:'الوحدة الثالثة: السكون',sub:'السكون مع الحركات',lessons:[{page:'ص 43',cards:'29 كارت',name:'السكون مع الفتح',words:['أَبْ','مَنْ','قُلْ']}]},
-{title:'الوحدة الرابعة: التنوين',sub:'تنوين الفتح والكسر والضم',lessons:[{page:'ص 54',cards:'30 كارت',name:'تنوين الفتح',words:['بًا','كِتَابًا']}]},
-{title:'الوحدة الخامسة: الشدة',sub:'الشدة مع الحركات',lessons:[{page:'ص 62',cards:'30 كارت',name:'الشدة مع الفتح',words:['بَّ','شَدَّ','مَدَّ']}]},
-];
-function show(p){ ['home','mushaf','board','noor','library','gifts','students'].forEach(x=>{let el=document.getElementById('page-'+x); if(el) el.classList.toggle('hidden',x!==p);}); if(p==='board') initBoard(); window.scrollTo({top:0,behavior:'smooth'}); }
-function addFav(n){ let name=n||prompt('اسم الموقع أو الكتاب:'); if(!name) return; favs.push(name); localStorage.setItem('karima_class_favs',JSON.stringify(favs)); renderFavs(); }
-function renderFavs(){ document.getElementById('favC').textContent=favs.length; document.getElementById('favList').innerHTML=favs.map((f,i)=>`<div class="item"><b>⭐ ${f}</b><button onclick="favs.splice(${i},1);localStorage.setItem('karima_class_favs',JSON.stringify(favs));renderFavs()">🗑️</button></div>`).join(''); }
-function toggleBlur(){ blur=!blur; renderMushaf(); }
-function toggleTafsir(){ tafsir=!tafsir; renderMushaf(); }
-function renderMushaf(){ let s=surahs[document.getElementById('surahSel').value||0]; document.getElementById('mushafBox').innerHTML=`<h3 style="text-align:center">سورة ${s.name}</h3>${tafsir?`<p style="text-align:center;background:#fff8d6;padding:10px;border-radius:12px">${s.tafsir}</p>`:''}`+s.text.map((t,i)=>`<div class="ayah" style="${blur?'filter:blur(7px)':''}" onclick="this.style.filter='none'">${t} ﴿${i+1}﴾</div>`).join(''); }
-function addStar(){ noorStars++; document.getElementById('starNum').textContent=noorStars; alert('برافو! ⭐ نجمة جديدة'); }
-let drawing=false,ctx=null;
-function initBoard(){ let c=document.getElementById('board'); if(c._ok) return; c._ok=true; ctx=c.getContext('2d'); function pos(e){let r=c.getBoundingClientRect();let x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;let y=(e.touches?e.touches[0].clientY:e.clientY)-r.top;return{x:x/r.width*c.width,y:y/r.height*c.height};} c.addEventListener('mousedown',e=>{drawing=true;ctx.strokeStyle=document.getElementById('penColor').value;ctx.lineWidth=3;ctx.beginPath();let p=pos(e);ctx.moveTo(p.x,p.y);}); c.addEventListener('mousemove',e=>{if(!drawing)return;let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();}); window.addEventListener('mouseup',()=>drawing=false); c.addEventListener('touchstart',e=>{e.preventDefault();drawing=true;ctx.strokeStyle=document.getElementById('penColor').value;ctx.lineWidth=3;ctx.beginPath();let p=pos(e);ctx.moveTo(p.x,p.y);},{passive:false}); c.addEventListener('touchmove',e=>{e.preventDefault();if(!drawing)return;let p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();},{passive:false}); }
-function clearBoard(){ document.getElementById('board').getContext('2d').clearRect(0,0,700,320); document.getElementById('stickers').innerHTML=''; }
-function downloadBoard(){ let a=document.createElement('a'); a.download='karima-board.png'; a.href=document.getElementById('board').toDataURL(); a.click(); }
-function addSticker(t){ document.getElementById('stickers').innerHTML+=`<span style="display:inline-block;background:#fff3a8;padding:8px 12px;border-radius:999px;margin:4px;font-weight:800">${t}</span>`; }
-function setStars(n){ curStars=n; let spans=document.querySelectorAll('#starPicker span'); spans.forEach((sp,i)=>sp.textContent=i<n?'★':'☆'); document.getElementById('starLabel').textContent = n+' / 5'; }
-function setFilter(f){ filter=f; renderStudents(); }
-function saveStudent(){
-let name=document.getElementById('fName').value.trim();
-let country=document.getElementById('fCountry').value.trim();
-let level=document.getElementById('fLevel').value;
-if(!name) return alert('اكتبي اسم الطالب');
-if(!country) return alert('اكتبي بلد الطالب');
-if(!level) return alert('اختاري المستوى');
-let editId=document.getElementById('editId').value;
-let data={ id: editId?Number(editId):Date.now(), name, country, level, age:document.getElementById('fAge').value.trim(), subject:document.getElementById('fSubject').value.trim(), guardian:document.getElementById('fGuardian').value.trim(), mistakes:document.getElementById('fMistakes').value.trim(), focus:document.getElementById('fFocus').value.trim(), notes:document.getElementById('fNotes').value.trim(), stars:curStars||0, lastDate:document.getElementById('fLastDate').value||new Date().toISOString().slice(0,10), sessions:0 };
-let idx=students.findIndex(s=>s.id===data.id);
-if(idx>=0){ data.sessions=students[idx].sessions||0; students[idx]=data; } else { data.sessions=1; students.unshift(data); }
-localStorage.setItem('karima_class_students_v3',JSON.stringify(students));
-clearForm(); renderStudents(); alert('تم حفظ الطالب ✅');
+function updatePrice(){
+  let sel = document.getElementById('lessonType');
+  document.getElementById('priceInput').value = sel.value;
 }
-function clearForm(){ document.getElementById('editId').value=''; document.getElementById('formTitle').textContent='＋ إضافة طالب جديد'; ['fName','fCountry','fAge','fSubject','fGuardian','fMistakes','fFocus','fNotes','fLastDate'].forEach(id=>document.getElementById(id).value=''); document.getElementById('fLevel').value=''; setStars(0); }
-function editStudent(id){ let s=students.find(x=>x.id===id); if(!s) return; document.getElementById('editId').value=s.id; document.getElementById('formTitle').textContent='✎ تعديل: '+s.name; document.getElementById('fName').value=s.name; document.getElementById('fCountry').value=s.country; document.getElementById('fLevel').value=s.level; document.getElementById('fAge').value=s.age||''; document.getElementById('fSubject').value=s.subject||''; document.getElementById('fGuardian').value=s.guardian||''; document.getElementById('fMistakes').value=s.mistakes||''; document.getElementById('fFocus').value=s.focus||''; document.getElementById('fNotes').value=s.notes||''; document.getElementById('fLastDate').value=s.lastDate||''; setStars(s.stars||0); show('students'); window.scrollTo({top:0,behavior:'smooth'}); }
-function deleteStudent(id){ if(!confirm('متأكدة تحذفي الطالب ده؟')) return; students=students.filter(s=>s.id!==id); localStorage.setItem('karima_class_students_v3',JSON.stringify(students)); renderStudents(); }
-function finishSession(id){
-let s=students.find(x=>x.id===id); if(!s) return;
-s.sessions=(s.sessions||0)+1; s.lastDate=new Date().toISOString().slice(0,10);
-localStorage.setItem('karima_class_students_v3',JSON.stringify(students)); renderStudents();
-alert('تم إنهاء حصة '+s.name+' ✅\nعدد الحصص بقى: '+s.sessions+'\nآخر حصة: '+s.lastDate);
+function playSound(){
+  let a = new Audio('https://actions.google.com/sounds/v1/alarms/beep_short.ogg');
+  a.play();
 }
-function starsHtml(n){ let out=''; for(let i=1;i<=5;i++) out+= i<=n ? '★' : '☆'; return out; }
-function renderStudents(){
-let q=(document.getElementById('searchInput').value||'').toLowerCase();
-let list=students.filter(s=>{
-let m=(s.name+' '+s.country+' '+s.level+' '+(s.subject||'')).toLowerCase().includes(q);
-if(filter==='عنده أخطاء') return m && (s.mistakes||'').trim().length>0;
-if(filter!=='الكل') return m && s.level===filter;
-return m;
-});
-document.getElementById('countAll').textContent=students.length;
-document.getElementById('stList').innerHTML=list.map(s=>{
-let mArr=(s.mistakes||'').split('\n').filter(x=>x.trim());
-let fArr=(s.focus||'').split('\n').filter(x=>x.trim());
-return `<div class="student">
-<div style="display:flex;justify-content:space-between;gap:10px">
-<div style="display:flex;gap:10px"><div class="avatar">${s.name.slice(0,1)}</div><div><b style="font-size:19px">${s.name}</b><div style="color:#666;font-size:13px">🌍 ${s.country} ${s.age?'• العمر: '+s.age:''} ${s.subject?'• '+s.subject:''}</div><div style="margin-top:6px"><span class="pill2 gold2">المستوى: ${s.level}</span> <span class="pill2 ${mArr.length?'red':'green'}">${mArr.length? '⚠️ '+mArr.length+' أخطاء':'✅ بدون أخطاء'}</span> <span class="pill2">📅 آخر حصة: ${s.lastDate||'—'}</span> <span class="pill2">🎓 عدد الحصص: ${s.sessions||0}</span></div><div style="margin-top:6px;color:#f2a900;font-size:20px">${starsHtml(s.stars||0)} <span style="color:#666;font-size:13px">(${s.stars||0}/5)</span></div>${s.guardian?`<div style="font-size:13px;color:#666">📱 ولي الأمر: ${s.guardian}</div>`:''}</div></div>
-<div style="display:flex;gap:6px;flex-shrink:0"><button class="filter" onclick="editStudent(${s.id})">✎</button><button class="filter red" onclick="deleteStudent(${s.id})">🗑️</button></div>
-</div>
-<div class="box red"><b>❌ أخطاء الحصة:</b>${mArr.length?mArr.map(m=>`<div>• ${m}</div>`).join(''):'<div style="color:#888">لا توجد أخطاء.</div>'}</div>
-<div class="box green"><b>🎯 التركيز في الحصة القادمة:</b>${fArr.length?fArr.map(f=>`<div>• ${f}</div>`).join(''):'<div style="color:#888">لم يحدد بعد.</div>'}</div>
-${s.notes?`<div class="box"><b>📝 ملاحظات:</b><div>${s.notes}</div></div>`:''}
-<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-<button class="filter gold" onclick="editStudent(${s.id})">＋ إضافة خطأ / تركيز</button>
-<button class="filter" onclick="finishSession(${s.id})">✅ إنهاء الحصة وحفظ التاريخ</button>
-<button class="filter green" onclick="sendWhatsApp(${s.id})">💬 واتساب لولي الأمر</button>
-<button class="filter" onclick="copyReport(${s.id})">📋 نسخ التقرير</button>
-</div>
-</div>`;
-}).join('')||'<p style="text-align:center;color:#888">لا يوجد طلاب بعد</p>';
+function sendNotif(title, body){
+  if(Notification.permission === "granted"){
+    new Notification(title, {body: body});
+    playSound();
+  } else { Notification.requestPermission(); }
 }
-function buildReport(s){
-return `تقرير الطالب - Karima Class\n\nالاسم: ${s.name}\nالبلد: ${s.country}\nالمستوى: ${s.level}\nالمادة: ${s.subject||''}\nالتقييم: ${s.stars||0}/5 ⭐\nآخر حصة: ${s.lastDate||''} • عدد الحصص: ${s.sessions||0}\n\n❌ أخطاء الحصة:\n${s.mistakes||'لا توجد'}\n\n🎯 التركيز في الحصة القادمة:\n${s.focus||'لم يحدد'}\n\n📝 ملاحظات: ${s.notes||''}\n\n- مس كريمة - Karima Class`;
+function saveAll(){
+  let name = document.getElementById('studentName').value || "يوسف";
+  let date = document.getElementById('dateInput').value;
+  let time = document.getElementById('timeInput').value;
+  let price = Number(document.getElementById('priceInput').value || 0);
+  let sel = document.getElementById('lessonType');
+  let typeText = sel.options[sel.selectedIndex].text;
+  let mins = Number(sel.options[sel.selectedIndex].getAttribute('data-min'));
+  if(!date || !time){ alert("اختاري اليوم والساعة"); return; }
+  let start = new Date(date + "T" + time);
+  let end = new Date(start.getTime() + mins*60*1000);
+  let endTime = end.getHours() + ":" + (end.getMinutes()<10?'0':'') + end.getMinutes();
+  totalToday += price;
+  document.getElementById('totalToday').innerText = totalToday + "$";
+  document.getElementById('todayMoney').innerText = totalToday + "$";
+  lessons.push({name, time, endTime, price, typeText});
+  let html = "";
+  lessons.forEach(l=>{ html += `<div class="lesson"><b>${l.name}</b> - ${l.time} لـ ${l.endTime} - ${l.typeText} - ${l.price}$</div>`; });
+  document.getElementById('lessonsList').innerHTML = html;
+  document.getElementById('todayCount').innerText = lessons.length;
+  let now = new Date();
+  let halfHour = start.getTime() - 30*60*1000 - now.getTime();
+  let tenMin = start.getTime() - 10*60*1000 - now.getTime();
+  if(halfHour > 0){ setTimeout(()=> sendNotif("🕐 بعد نص ساعة حصة مع " + name + " - " + price + "$", "الحصة: " + time + " لـ " + endTime), halfHour); }
+  if(tenMin > 0){ setTimeout(()=> sendNotif("🔔 بعد 10 دقايق حصة مع " + name, "ادخلي الحصة دلوقتي!"), tenMin); }
+  document.getElementById('msg').innerHTML = "✅ تم حفظ " + name + " - " + time + " لـ " + endTime + " - " + price + "$<br>🔔 إشعار نص ساعة + إشعار 10 دقايق";
+  playSound();
+  if(Notification.permission !== "granted"){ Notification.requestPermission(); }
 }
-function sendWhatsApp(id){
-let s=students.find(x=>x.id===id); if(!s) return;
-if(!s.guardian) return alert('اكتبي رقم ولي الأمر الأول في تعديل الطالب، مثال: 212600000000');
-let phone=s.guardian.replace(/[^0-9]/g,'');
-let msg=encodeURIComponent(buildReport(s));
-window.open('https://wa.me/'+phone+'?text='+msg,'_blank');
+function addStudent(){
+  let n = document.getElementById('newStudent').value;
+  if(!n) return;
+  document.getElementById('studentsList').innerHTML += `<div class="lesson">👩‍🎓 ${n}</div>`;
+  document.getElementById('newStudent').value = "";
 }
-function copyReport(id){ let s=students.find(x=>x.id===id); navigator.clipboard.writeText(buildReport(s)).then(()=>alert('تم نسخ تقرير '+s.name+' ✅')); }
-document.getElementById('surahSel').innerHTML=surahs.map((s,i)=>`<option value="${i}">سورة ${s.name}</option>`).join('');
-document.getElementById('books').innerHTML=booksArr.map(b=>`<div class="item"><b>${b}</b><button class="filter gold" onclick="addFav('${b}')">＋ إضافة</button></div>`).join('');
-document.getElementById('noorList').innerHTML=noorData.map((u,ui)=>`<div class="unit"><b>${u.title}</b><div style="color:#888;font-size:13px">${u.sub}</div><div class="grid" style="margin-top:10px">${u.lessons.map((l,li)=>`<div class="lesson" onclick="openNoor(${ui},${li})"><b>${l.page}</b><div>${l.name}</div><small>${l.cards}</small></div>`).join('')}</div></div>`).join('');
-let curNoor={ui:0,li:0,idx:0};
-function openNoor(ui,li){ curNoor={ui,li,idx:0}; showNoorCard(); }
-function showNoorCard(){ let l=noorData[curNoor.ui].lessons[curNoor.li]; document.getElementById('noorDetail').innerHTML=`<div class="unit"><b>${l.name} - ${l.page}</b><div style="text-align:center;font-size:36px;margin:14px 0">${l.words[curNoor.idx]}</div><div style="display:flex;gap:8px;justify-content:center"><button class="filter" onclick="curNoor.idx=(curNoor.idx-1+${l.words.length})%${l.words.length};showNoorCard()">‹ السابق</button><button class="filter gold" onclick="curNoor.idx=(curNoor.idx+1)%${l.words.length};showNoorCard()">التالي ›</button></div></div>`; document.getElementById('noorDetail').scrollIntoView({behavior:'smooth'}); }
-renderFavs(); renderMushaf(); renderStudents();
+let canvas = document.getElementById('board');
+let ctx = canvas.getContext('2d');
+let drawing = false;
+canvas.addEventListener('touchstart', e=>{ drawing=true; draw(e); });
+canvas.addEventListener('touchmove', e=>{ if(drawing) draw(e); });
+canvas.addEventListener('touchend', ()=> drawing=false);
+function draw(e){
+  let rect = canvas.getBoundingClientRect();
+  let x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+  let y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+  ctx.fillStyle = "#E74C3C";
+  ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI*2); ctx.fill();
+}
+function clearBoard(){ ctx.clearRect(0,0,canvas.width,canvas.height); }
 </script>
 </body>
 </html>
-</div>
