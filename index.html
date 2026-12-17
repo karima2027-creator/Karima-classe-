@@ -17,14 +17,15 @@ input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #D4A
 .btn{background:#046A4A;color:#FFF8E7;border:0;padding:12px;border-radius:12px;width:100%;font-weight:800;font-size:16px;cursor:pointer;margin-top:6px}
 .btn2{background:#C9A227;color:#fff;border:0;padding:12px;border-radius:12px;width:100%;font-weight:800;font-size:16px;cursor:pointer;margin-top:6px}
 .btn3{background:#FFF2C7;color:#046A4A;border:1px solid #C9A227;padding:12px;border-radius:12px;width:100%;font-weight:800;font-size:16px;cursor:pointer;margin-top:6px}
-.ayah{font-size:24px;line-height:2;text-align:center;padding:12px;background:#FFF8E7;border:1px solid #C9A227;border-radius:12px}
+.ayah{font-size:26px;line-height:2.1;text-align:center;padding:12px;background:#FFF8E7;border:1px solid #C9A227;border-radius:12px}
 .pill{display:inline-block;background:#FFF2C7;border:1px solid #C9A227;color:#046A4A;padding:6px 10px;border-radius:20px;margin:3px;font-size:13px;cursor:pointer}
 canvas{border:2px solid #C9A227;border-radius:12px;width:100%;background:#fff;touch-action:none}
+.nour{font-size:34px;text-align:center;line-height:2;background:#fff;border:1px solid #C9A227;border-radius:12px;padding:14px}
 </style>
 </head>
 <body>
 <h1>🌸 Karima Hub 🌸</h1>
-<div class="sub">معلمة عربي وقرآن - كلاندر + مصحف + تجريبية + واجب + رسالة ولي الأمر</div>
+<div class="sub">معلمة عربي وقرآن - كلاندر + مصحف + نور البيان + تجريبية + واجب</div>
 <div class="tabs" id="tabs"></div>
 <div id="content"></div>
 <script>
@@ -34,14 +35,14 @@ const TABS=[
 ["trial","🎁 حصص تجريبية"],
 ["arabic","📖 العربية بين يديك"],
 ["mushaf","🕌 المصحف التفاعلي"],
+["nour","📖 نور البيان الرقمي"],
 ["lesson","📂 حصة عادية"],
-["prices","💰 الأسعار - انتي تحدديها"],
+["prices","💰 الأسعار"],
 ["parent","💌 رسالة ولي الأمر"],
 ["kids","🧒 أنشطة أطفال"],
 ];
 let prices=JSON.parse(localStorage.getItem('karima_prices')||'{"تجريبية 30د":0,"تجريبية 40د":0,"عربي عادية":10,"قرآن تحفيظ":15}');
 let lessons=JSON.parse(localStorage.getItem('karima_lessons')||'[]');
-  
 const SURAHS={
 "الفاتحة":{audio:"001001",text:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾",tafsir:"الثناء على الله وطلب الهداية.",trans:"In the name of Allah, the Most Gracious."},
 "الإخلاص":{audio:"112001",text:"قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾",tafsir:"الله واحد لا شريك له.",trans:"Say: He is Allah, the One."},
@@ -51,23 +52,35 @@ const SURAHS={
 "العصر":{audio:"103001",text:"وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ﴿٢﴾ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ ﴿٣﴾",tafsir:"النجاة بالإيمان والعمل الصالح.",trans:"By time, indeed mankind is in loss."},
 "النصر":{audio:"110001",text:"إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ﴿١﴾ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ﴿٢﴾ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا ﴿٣﴾",tafsir:"بشارة بالنصر.",trans:"When the victory of Allah has come."},
 };
-function renderTabs(active){document.getElementById('tabs').innerHTML=TABS.map(t=>`<button onclick="show('${t[0]}')" class="${t[0]==active?'active':''}">${t[1]}</button>`).join('');}
+const NOUR=[
+{title:"الدرس 1: الحروف الهجائية",content:"أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن و هـ لا ي"},
+{title:"الدرس 2: الحروف بالفتحة",content:"أَ بَ تَ ثَ جَ حَ خَ دَ ذَ رَ زَ سَ شَ صَ ضَ طَ ظَ عَ غَ فَ قَ كَ لَ مَ نَ وَ هَ يَ"},
+{title:"الدرس 3: الحروف بالكسرة",content:"إِ بِ تِ ثِ جِ حِ خِ دِ ذِ رِ زِ سِ شِ صِ ضِ طِ ظِ عِ غِ فِ قِ كِ لِ مِ نِ وِ هِ يِ"},
+{title:"الدرس 4: الحروف بالضمة",content:"أُ بُ تُ ثُ جُ حُ خُ دُ ذُ رُ زُ سُ شُ صُ ضُ طُ ظُ عُ غُ فُ قُ كُ لُ مُ نُ وُ هُ يُ"},
+{title:"الدرس 5: السكون",content:"أَبْ أَتْ أَجْ أَحْ - بَابْ - كِتَابْ - قَلَمْ"},
+{title:"الدرس 6: التنوين",content:"بًا بٍ بٌ - كِتَابًا - قَلَمٌ - بَيْتٍ"},
+{title:"الدرس 7: المدود - المد بالألف",content:"بَا تَا ثَا - بَاب - كَاتَب - عَادَل"},
+{title:"الدرس 8: المد بالواو والياء",content:"بُو - بِي - نُور - عِيد - رَسُول - كَرِيم"},
+{title:"الدرس 9: الشدة",content:"بَّ - شَّ - مَدَّ - عَلَّمَ - رَبَّنَا"},
+{title:"الدرس 10: اللام الشمسية والقمرية",content:"الشَّمْس - القَمَر - النُّور - الكِتَاب"},
+];
+  function renderTabs(active){document.getElementById('tabs').innerHTML=TABS.map(t=>`<button onclick="show('${t[0]}')" class="${t[0]==active?'active':''}">${t[1]}</button>`).join('');}
 function show(tab){
 renderTabs(tab); let h='';
 if(tab=='home') h=`
-<div class="card"><h3>⭐ المفضلة</h3><span class="pill" onclick="show('mushaf')">🕌 المصحف التفاعلي</span><span class="pill" onclick="show('lesson')">✏️ السبورة</span><span class="pill" onclick="show('trial')">🎁 تجريبية</span><span class="pill" onclick="show('arabic')">📖 العربية بين يديك</span></div>
+<div class="card"><h3>⭐ المفضلة</h3><span class="pill" onclick="show('mushaf')">🕌 المصحف التفاعلي</span><span class="pill" onclick="show('nour')">📖 نور البيان</span><span class="pill" onclick="show('lesson')">✏️ السبورة</span><span class="pill" onclick="show('trial')">🎁 تجريبية</span><span class="pill" onclick="show('arabic')">📖 العربية بين يديك</span></div>
 <div class="card"><h3>📚 مكتبتي</h3><input id="driveLink" placeholder="الصقي رابط Drive للكتاب أو الدرس"><button class="btn2" onclick="openDrive()">📂 فتح من Drive</button><div id="driveOut"></div></div>
 <div class="card"><h3>📅 حصص اليوم: ${lessons.length}</h3>${lessons.map(l=>`<div>• ${l.name} - ${l.date} ${l.time} - ${l.type} - ${l.price}$</div>`).join('')||'<p>لسه مفيش حصص، ضيفي من الكلاندر</p>'}</div>
-<div class="card"><h3>🎁 ترشيحات كريمة</h3><p>ألعاب: <a href="https://kahoot.it" target="_blank">Kahoot</a> | <a href="https://wordwall.net" target="_blank">Wordwall</a> | <a href="https://www.baamboozle.com" target="_blank">Baamboozle</a></p><p>تصميم: <a href="https://www.canva.com" target="_blank">Canva</a> | مراجعة: <a href="https://quizlet.com" target="_blank">Quizlet</a> | منصات: <a href="https://www.preply.com" target="_blank">Preply</a> | <a href="https://www.italki.com" target="_blank">italki</a></p></div>`;
+<div class="card"><h3>🎁 ترشيحات كريمة</h3><p>ألعاب: <a href="https://kahoot.it" target="_blank">Kahoot</a> | <a href="https://wordwall.net" target="_blank">Wordwall</a> | <a href="https://www.baamboozle.com" target="_blank">Baamboozle</a></p><p>تصميم: <a href="https://www.canva.com" target="_blank">Canva</a> | مراجعة: <a href="https://quizlet.com" target="_blank">Quizlet</a></p></div>`;
 if(tab=='calendar') h=`
 <div class="card"><h3>📅 إضافة حصة + إشعار</h3>
 <input id="sName" placeholder="اسم الطالب - مثلا يوسف">
 <input type="date" id="sDate"><input type="time" id="sTime">
 <select id="sType"><option>تجريبية 30د</option><option>تجريبية 40د</option><option>عربي عادية</option><option>قرآن تحفيظ</option><option>حصة عادية</option></select>
-<label>🔔 إشعار قبل الحصة:</label><select id="sNotif"><option value="60">قبل ساعة</option><option value="10">قبل 10 دقايق</option><option value="1440">قبل يوم</option></select>
+<label>🔔 إشعار قبل الحصة:</label><select><option>قبل ساعة</option><option>قبل 10 دقايق</option><option>قبل يوم</option></select>
 <button class="btn" onclick="saveLesson()">💾 حفظ + تفعيل الإشعار</button><div id="calOut"></div>
 <h4>حصصي:</h4>${lessons.map((l,i)=>`<div>• ${l.name} - ${l.date} ${l.time} - ${l.type} <button onclick="delLesson(${i})">❌</button></div>`).join('')||'مفيش حصص'}</div>`;
-   if(tab=='trial') h=`
+if(tab=='trial') h=`
 <div class="card"><h3>🎁 حصة تجريبية - صغار وكبار</h3>
 <select id="tAge"><option>صغار 4-6</option><option>صغار 7-10</option><option>صغار 11-14</option><option>كبار 18+</option></select>
 <select id="tNat"><option>أمريكي</option><option>بريطاني</option><option>فرنسي</option><option>ألماني</option><option>كندي</option><option>أخرى</option></select>
@@ -81,16 +94,24 @@ if(tab=='arabic') h=`
 <div class="card"><h3>📖 العربية بين يديك - للصغار</h3><p>• الحروف بالأغاني والصور</p><p>• الكلمات بالألوان واللعب</p><p>• جمل قصيرة + قصص مصورة</p><input placeholder="رابط كتاب الصغار من Drive"><button class="btn2" onclick="alert('افتحي الكتاب من Drive')">📂 فتح كتاب الصغار</button></div>
 <div class="card"><h3>🗣️ اللهجات</h3><select id="dialect" onchange="showDialect()"><option>الفصحى</option><option>المصرية</option><option>الخليجية</option><option>الشامية</option></select><div id="dialectOut">اخترنا الفصحى: كيف حالك؟</div></div>`;
 if(tab=='mushaf') h=`
-<div class="card"><h3>🕌 المصحف التفاعلي</h3>
+<div class="card"><h3>🕌 المصحف التفاعلي - الحصري / المنشاوي فقط</h3>
 <label>السورة:</label><select id="surah" onchange="showSurah()">${Object.keys(SURAHS).map(s=>`<option>${s}</option>`).join('')}</select>
-<label>القارئ:</label><select id="reader"><option>الحصري المعلم - صغار وكبار</option><option>المنشاوي - صغار وكبار</option></select>
-<label>اللهجة / اللغة:</label><select id="lang"><option>الفصحى</option><option>المصرية</option><option>الخليجية</option><option>الشامية</option><option>English Translation</option><option>Français</option></select>
+<label>القارئ:</label><select id="reader" onchange="showSurah()"><option>الحصري المعلم - صغار وكبار</option><option>المنشاوي - صغار وكبار</option></select>
+<label>اللهجة / اللغة:</label><select><option>الفصحى</option><option>المصرية</option><option>الخليجية</option><option>الشامية</option><option>English Translation</option><option>Français</option></select>
 <div class="ayah" id="ayahBox"></div>
 <button class="btn2" onclick="playAyah()">🔊 استمع - الحصري / المنشاوي</button>
 <button class="btn3" onclick="repeatAyah()">🔁 تكرار 3 مرات للحفظ</button>
 <audio id="audio" controls style="width:100%;margin-top:8px"></audio>
 <div id="tafsirBox"></div></div>`;
-if(tab=='lesson') h=`
+if(tab=='nour') h=`
+<div class="card"><h3>📖 نور البيان الرقمي - 94 صفحة - للصغار والكبار</h3>
+<p>اختاري الدرس، ودوسي على الحرف عشان الطالب يقراه معاكي:</p>
+<select id="nourSel" onchange="showNour()">${NOUR.map((n,i)=>`<option value="${i}">${n.title}</option>`).join('')}</select>
+<div class="nour" id="nourBox"></div>
+<button class="btn2" onclick="prevNour()">⬅️ الدرس اللي قبله</button>
+<button class="btn" onclick="nextNour()">الدرس اللي بعده ➡️</button>
+<p>📂 رابط كتاب نور البيان الكامل من Drive:</p><input id="nourDrive" placeholder="الصقي رابط كتاب نور البيان من Drive"><button class="btn2" onclick="openNourDrive()">📂 فتح الكتاب الكامل</button><div id="nourDriveOut"></div></div>`;
+   if(tab=='lesson') h=`
 <div class="card"><h3>📂 حصة عادية</h3>
 <input id="lessonDrive" placeholder="الصقي رابط الدرس من Drive">
 <button class="btn2" onclick="openLessonDrive()">📂 فتح الدرس من Drive</button><div id="lessonDriveOut"></div>
@@ -113,11 +134,13 @@ if(tab=='kids') h=`
 <div class="card"><h3>📖 تجريبية تحفيظ قرآن - أطفال</h3><p>1- نسمع الآية مع الحصري المعلم</p><p>2- نردد مع بعض 3 مرات</p><p>3- لعبة: مين يقول الآية لوحده؟ ⭐</p><p>4- نلون الآية في الكراسة</p></div>`;
 document.getElementById('content').innerHTML=h;
 if(tab=='mushaf') showSurah();
+if(tab=='nour') showNour();
 if(tab=='lesson') initBoard();
 }
 function openDrive(){let v=document.getElementById('driveLink').value; if(!v) return alert('الصقي رابط Drive'); document.getElementById('driveOut').innerHTML=`<a href="${v}" target="_blank">📂 افتح الدرس / الكتاب</a>`;}
 function openLessonDrive(){let v=document.getElementById('lessonDrive').value; if(!v) return alert('الصقي رابط الدرس'); document.getElementById('lessonDriveOut').innerHTML=`<a href="${v}" target="_blank">📂 افتح الدرس من Drive</a>`;}
-function saveLesson(){let n=document.getElementById('sName').value, d=document.getElementById('sDate').value, t=document.getElementById('sTime').value, ty=document.getElementById('sType').value; if(!n||!d||!t) return alert('اكتبي الاسم والتاريخ والوقت'); let price=prices[ty]??10; lessons.push({name:n,date:d,time:t,type:ty,price}); localStorage.setItem('karima_lessons',JSON.stringify(lessons)); document.getElementById('calOut').innerHTML=`<p>✅ تم حفظ ${n} - ${d} ${t} - ${ty} - ${price}$</p><p>🔔 هيوصلك إشعار قبل الحصة</p>`; if(Notification && Notification.permission!='granted') Notification.requestPermission(); setTimeout(()=>{ if(Notification.permission=='granted') new Notification(`حصة ${n}`,{body:`${ty} - ${d} ${t}`}); },2000); show('calendar');}
+function openNourDrive(){let v=document.getElementById('nourDrive').value; if(!v) return alert('الصقي رابط الكتاب'); document.getElementById('nourDriveOut').innerHTML=`<a href="${v}" target="_blank">📂 افتح كتاب نور البيان الكامل</a>`;}
+function saveLesson(){let n=document.getElementById('sName').value, d=document.getElementById('sDate').value, t=document.getElementById('sTime').value, ty=document.getElementById('sType').value; if(!n||!d||!t) return alert('اكتبي الاسم والتاريخ والوقت'); let price=prices[ty]??10; lessons.push({name:n,date:d,time:t,type:ty,price}); localStorage.setItem('karima_lessons',JSON.stringify(lessons)); document.getElementById('calOut').innerHTML=`<p>✅ تم حفظ ${n} - ${d} ${t} - ${ty} - ${price}$</p><p>🔔 هيوصلك إشعار قبل الحصة</p>`; if(Notification && Notification.permission!='granted') Notification.requestPermission(); show('calendar');}
 function delLesson(i){lessons.splice(i,1); localStorage.setItem('karima_lessons',JSON.stringify(lessons)); show('calendar');}
 function genTrial(){let a=document.getElementById('tAge').value, n=document.getElementById('tNat').value, g=document.getElementById('tGoal').value; document.getElementById('trialOut').innerHTML=`<div class="card"><b>خطة تجريبية: ${a} - ${n} - ${g}</b><br>1- كسر جليد 5د<br>2- حوار تفاعلي 10د<br>3- درس مصغر 10د: ${g}<br>4- إقناع + حجز</div>`;}
 function showSurah(){
@@ -130,6 +153,11 @@ if(reader.includes("المنشاوي")) base="Minshawi_Murattal_128kbps";
 let aud=document.getElementById('audio');
 aud.src=`https://everyayah.com/data/${base}/${d.audio}.mp3`;
 }
+function playAyah(){document.getElementById('audio').play();}
+function repeatAyah(){let a=document.getElementById('audio'); a.currentTime=0; a.play(); let c=1; a.onended=()=>{c++; if(c<=3){a.currentTime=0; a.play();}}; alert('هنكرر الآية 3 مرات للحفظ');}
+function showNour(){let i=document.getElementById('nourSel').value; let n=NOUR[i]; document.getElementById('nourBox').innerHTML=`<b>${n.title}</b><br>${n.content}`;}
+function prevNour(){let s=document.getElementById('nourSel'); if(s.selectedIndex>0) s.selectedIndex--; showNour();}
+function nextNour(){let s=document.getElementById('nourSel'); if(s.selectedIndex<NOUR.length-1) s.selectedIndex++; showNour();}
 function showDialect(){let v=document.getElementById('dialect').value; let m={"الفصحى":"كيف حالك؟","المصرية":"عامل إيه؟","الخليجية":"شلونك؟","الشامية":"كيفك؟"}; document.getElementById('dialectOut').innerText='اخترنا '+v+': '+m[v];}
 function savePrices(){document.querySelectorAll('[data-price]').forEach(e=>{prices[e.dataset.price]=e.value}); localStorage.setItem('karima_prices',JSON.stringify(prices)); document.getElementById('priceOut').innerHTML='✅ اتحفظت الأسعار الجديدة';}
 function genParent(){let n=document.getElementById('pName').value||'الطالب', p=document.getElementById('pParent').value||'ولي الأمر', l=document.getElementById('pLevel').value||'ممتاز', hw=document.getElementById('pHw').value||localStorage.getItem('karima_hw')||'لا يوجد', note=document.getElementById('pNote').value||''; let msg=`السلام عليكم ${p} 🌸\nابنك/بنتك ${n} كان ممتاز النهاردة، مستواه: ${l}.\nالواجب: ${hw}\nملاحظة المعلمة كريمة: ${note}\nتحب نحجز الحصة الجاية؟`; document.getElementById('parentOut').innerHTML=`<textarea readonly style="height:120px">${msg}</textarea><button class="btn2" onclick="window.open('https://wa.me/?text=${encodeURIComponent(msg)}','_blank')">📱 ابعتي واتساب</button><button class="btn" onclick="window.open('mailto:?subject=تقرير حصة ${n}&body=${encodeURIComponent(msg)}','_blank')">📧 ابعتي إيميل</button>`;}
