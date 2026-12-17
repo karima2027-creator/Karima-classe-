@@ -44,13 +44,13 @@ const TABS=[
 let prices=JSON.parse(localStorage.getItem('karima_prices')||'{"تجريبية 30د":0,"تجريبية 40د":0,"عربي عادية":10,"قرآن تحفيظ":15}');
 let lessons=JSON.parse(localStorage.getItem('karima_lessons')||'[]');
 const SURAHS={
-"الفاتحة":{audio:"001001",text:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾",tafsir:"الثناء على الله وطلب الهداية.",trans:"In the name of Allah, the Most Gracious."},
-"الإخلاص":{audio:"112001",text:"قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾",tafsir:"الله واحد لا شريك له.",trans:"Say: He is Allah, the One."},
-"الفلق":{audio:"113001",text:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",tafsir:"نستعيذ بالله من كل شر.",trans:"Say: I seek refuge in the Lord of daybreak."},
-"الناس":{audio:"114001",text:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",tafsir:"نستعيذ بالله من وسوسة الشيطان.",trans:"Say: I seek refuge in the Lord of mankind."},
-"الكوثر":{audio:"108001",text:"إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَانْحَرْ ﴿٢﴾ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ ﴿٣﴾",tafsir:"الله أعطى النبي الخير الكثير.",trans:"Indeed, We have granted you Al-Kawthar."},
-"العصر":{audio:"103001",text:"وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ﴿٢﴾ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ ﴿٣﴾",tafsir:"النجاة بالإيمان والعمل الصالح.",trans:"By time, indeed mankind is in loss."},
-"النصر":{audio:"110001",text:"إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ﴿١﴾ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ﴿٢﴾ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا ﴿٣﴾",tafsir:"بشارة بالنصر.",trans:"When the victory of Allah has come."},
+"الفاتحة":{num:"001",text:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمَٰنِ الرَّحِيمِ ﴿٣﴾ مَالِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾",tafsir:"الثناء على الله وطلب الهداية.",trans:"In the name of Allah, the Most Gracious."},
+"الإخلاص":{num:"112",text:"قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾",tafsir:"الله واحد لا شريك له.",trans:"Say: He is Allah, the One."},
+"الفلق":{num:"113",text:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",tafsir:"نستعيذ بالله من كل شر.",trans:"Say: I seek refuge in the Lord of daybreak."},
+"الناس":{num:"114",text:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",tafsir:"نستعيذ بالله من وسوسة الشيطان.",trans:"Say: I seek refuge in the Lord of mankind."},
+"الكوثر":{num:"108",text:"إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ﴿١﴾ فَصَلِّ لِرَبِّكَ وَانْحَرْ ﴿٢﴾ إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ ﴿٣﴾",tafsir:"الله أعطى النبي الخير الكثير.",trans:"Indeed, We have granted you Al-Kawthar."},
+"العصر":{num:"103",text:"وَالْعَصْرِ ﴿١﴾ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ﴿٢﴾ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ ﴿٣﴾",tafsir:"النجاة بالإيمان والعمل الصالح.",trans:"By time, indeed mankind is in loss."},
+"النصر":{num:"110",text:"إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ ﴿١﴾ وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا ﴿٢﴾ فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا ﴿٣﴾",tafsir:"بشارة بالنصر.",trans:"When the victory of Allah has come."},
 };
 const NOUR=[
 {title:"الدرس 1: الحروف الهجائية",content:"أ ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن و هـ لا ي"},
@@ -94,17 +94,17 @@ if(tab=='arabic') h=`
 <div class="card"><h3>📖 العربية بين يديك - للصغار</h3><p>• الحروف بالأغاني والصور</p><p>• الكلمات بالألوان واللعب</p><p>• جمل قصيرة + قصص مصورة</p><input placeholder="رابط كتاب الصغار من Drive"><button class="btn2" onclick="alert('افتحي الكتاب من Drive')">📂 فتح كتاب الصغار</button></div>
 <div class="card"><h3>🗣️ اللهجات</h3><select id="dialect" onchange="showDialect()"><option>الفصحى</option><option>المصرية</option><option>الخليجية</option><option>الشامية</option></select><div id="dialectOut">اخترنا الفصحى: كيف حالك؟</div></div>`;
 if(tab=='mushaf') h=`
-<div class="card"><h3>🕌 المصحف التفاعلي - الحصري / المنشاوي فقط</h3>
+<div class="card"><h3>🕌 المصحف التفاعلي - الحصري / المنشاوي فقط - السورة كاملة</h3>
 <label>السورة:</label><select id="surah" onchange="showSurah()">${Object.keys(SURAHS).map(s=>`<option>${s}</option>`).join('')}</select>
 <label>القارئ:</label><select id="reader" onchange="showSurah()"><option>الحصري المعلم - صغار وكبار</option><option>المنشاوي - صغار وكبار</option></select>
 <label>اللهجة / اللغة:</label><select><option>الفصحى</option><option>المصرية</option><option>الخليجية</option><option>الشامية</option><option>English Translation</option><option>Français</option></select>
 <div class="ayah" id="ayahBox"></div>
-<button class="btn2" onclick="playAyah()">🔊 استمع - الحصري / المنشاوي</button>
+<button class="btn2" onclick="playAyah()">🔊 استمع - السورة كاملة - الحصري / المنشاوي</button>
 <button class="btn3" onclick="repeatAyah()">🔁 تكرار 3 مرات للحفظ</button>
 <audio id="audio" controls style="width:100%;margin-top:8px"></audio>
 <div id="tafsirBox"></div></div>`;
 if(tab=='nour') h=`
-<div class="card"><h3>📖 نور البيان الرقمي - 94 صفحة - للصغار والكبار</h3>
+<div class="card"><h3>📖 نور البيان الرقمي - للصغار والكبار</h3>
 <p>اختاري الدرس، ودوسي على الحرف عشان الطالب يقراه معاكي:</p>
 <select id="nourSel" onchange="showNour()">${NOUR.map((n,i)=>`<option value="${i}">${n.title}</option>`).join('')}</select>
 <div class="nour" id="nourBox"></div>
@@ -148,13 +148,12 @@ let s=document.getElementById('surah').value, d=SURAHS[s];
 document.getElementById('ayahBox').innerText=d.text;
 document.getElementById('tafsirBox').innerHTML=`<p><b>📖 التفسير الميسر:</b> ${d.tafsir}</p><p><b>🌍 الترجمة:</b> ${d.trans}</p>`;
 let reader=document.getElementById('reader').value;
-let base="Husary_Muallim_128kbps";
-if(reader.includes("المنشاوي")) base="Minshawi_Murattal_128kbps";
 let aud=document.getElementById('audio');
-aud.src=`https://everyayah.com/data/${base}/${d.audio}.mp3`;
+if(reader.includes("المنشاوي")) aud.src=`https://server10.mp3quran.net/minshawi/${d.num}.mp3`;
+else aud.src=`https://server13.mp3quran.net/husr_muallim/${d.num}.mp3`;
 }
 function playAyah(){document.getElementById('audio').play();}
-function repeatAyah(){let a=document.getElementById('audio'); a.currentTime=0; a.play(); let c=1; a.onended=()=>{c++; if(c<=3){a.currentTime=0; a.play();}}; alert('هنكرر الآية 3 مرات للحفظ');}
+function repeatAyah(){let a=document.getElementById('audio'); a.currentTime=0; a.play(); let c=1; a.onended=()=>{c++; if(c<=3){a.currentTime=0; a.play();}}; alert('هنكرر السورة 3 مرات للحفظ');}
 function showNour(){let i=document.getElementById('nourSel').value; let n=NOUR[i]; document.getElementById('nourBox').innerHTML=`<b>${n.title}</b><br>${n.content}`;}
 function prevNour(){let s=document.getElementById('nourSel'); if(s.selectedIndex>0) s.selectedIndex--; showNour();}
 function nextNour(){let s=document.getElementById('nourSel'); if(s.selectedIndex<NOUR.length-1) s.selectedIndex++; showNour();}
