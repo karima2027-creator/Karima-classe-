@@ -120,9 +120,16 @@ function openLessonDrive(){let v=document.getElementById('lessonDrive').value; i
 function saveLesson(){let n=document.getElementById('sName').value, d=document.getElementById('sDate').value, t=document.getElementById('sTime').value, ty=document.getElementById('sType').value; if(!n||!d||!t) return alert('اكتبي الاسم والتاريخ والوقت'); let price=prices[ty]??10; lessons.push({name:n,date:d,time:t,type:ty,price}); localStorage.setItem('karima_lessons',JSON.stringify(lessons)); document.getElementById('calOut').innerHTML=`<p>✅ تم حفظ ${n} - ${d} ${t} - ${ty} - ${price}$</p><p>🔔 هيوصلك إشعار قبل الحصة</p>`; if(Notification && Notification.permission!='granted') Notification.requestPermission(); setTimeout(()=>{ if(Notification.permission=='granted') new Notification(`حصة ${n}`,{body:`${ty} - ${d} ${t}`}); },2000); show('calendar');}
 function delLesson(i){lessons.splice(i,1); localStorage.setItem('karima_lessons',JSON.stringify(lessons)); show('calendar');}
 function genTrial(){let a=document.getElementById('tAge').value, n=document.getElementById('tNat').value, g=document.getElementById('tGoal').value; document.getElementById('trialOut').innerHTML=`<div class="card"><b>خطة تجريبية: ${a} - ${n} - ${g}</b><br>1- كسر جليد 5د<br>2- حوار تفاعلي 10د<br>3- درس مصغر 10د: ${g}<br>4- إقناع + حجز</div>`;}
-function showSurah(){let s=document.getElementById('surah').value, d=SURAHS[s]; document.getElementById('ayahBox').innerText=d.text; document.getElementById('tafsirBox').innerHTML=`<p><b>📖 التفسير الميسر:</b> ${d.tafsir}</p><p><b>🌍 الترجمة:</b> ${d.trans}</p>`; let aud=document.getElementById('audio'); aud.src=`https://everyayah.com/data/Alafasy_128kbps/${d.audio}.mp3`;}
-function playAyah(){document.getElementById('audio').play();}
-function repeatAyah(){let a=document.getElementById('audio'); a.currentTime=0; a.play(); let c=1; a.onended=()=>{c++; if(c<=3){a.currentTime=0; a.play();}}; alert('هنكرر الآية 3 مرات للحفظ');}
+function showSurah(){
+let s=document.getElementById('surah').value, d=SURAHS[s];
+document.getElementById('ayahBox').innerText=d.text;
+document.getElementById('tafsirBox').innerHTML=`<p><b>📖 التفسير الميسر:</b> ${d.tafsir}</p><p><b>🌍 الترجمة:</b> ${d.trans}</p>`;
+let reader=document.getElementById('reader').value;
+let base="Husary_Muallim_128kbps";
+if(reader.includes("المنشاوي")) base="Minshawi_Murattal_128kbps";
+let aud=document.getElementById('audio');
+aud.src=`https://everyayah.com/data/${base}/${d.audio}.mp3`;
+}
 function showDialect(){let v=document.getElementById('dialect').value; let m={"الفصحى":"كيف حالك؟","المصرية":"عامل إيه؟","الخليجية":"شلونك؟","الشامية":"كيفك؟"}; document.getElementById('dialectOut').innerText='اخترنا '+v+': '+m[v];}
 function savePrices(){document.querySelectorAll('[data-price]').forEach(e=>{prices[e.dataset.price]=e.value}); localStorage.setItem('karima_prices',JSON.stringify(prices)); document.getElementById('priceOut').innerHTML='✅ اتحفظت الأسعار الجديدة';}
 function genParent(){let n=document.getElementById('pName').value||'الطالب', p=document.getElementById('pParent').value||'ولي الأمر', l=document.getElementById('pLevel').value||'ممتاز', hw=document.getElementById('pHw').value||localStorage.getItem('karima_hw')||'لا يوجد', note=document.getElementById('pNote').value||''; let msg=`السلام عليكم ${p} 🌸\nابنك/بنتك ${n} كان ممتاز النهاردة، مستواه: ${l}.\nالواجب: ${hw}\nملاحظة المعلمة كريمة: ${note}\nتحب نحجز الحصة الجاية؟`; document.getElementById('parentOut').innerHTML=`<textarea readonly style="height:120px">${msg}</textarea><button class="btn2" onclick="window.open('https://wa.me/?text=${encodeURIComponent(msg)}','_blank')">📱 ابعتي واتساب</button><button class="btn" onclick="window.open('mailto:?subject=تقرير حصة ${n}&body=${encodeURIComponent(msg)}','_blank')">📧 ابعتي إيميل</button>`;}
